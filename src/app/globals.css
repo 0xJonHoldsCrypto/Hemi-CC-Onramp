@@ -1,0 +1,383 @@
+:root {
+  /* Hemi brand colors – from official brand kit */
+  --hemi-orange: #ff6a00;
+  --hemi-slate: #1d2e34;
+  --hemi-cyan: #2599ee;
+  --hemi-mist: #e5f2ff;
+  --hemi-white: #ffffff;
+
+  --hemi-radius-lg: 18px;
+  --hemi-radius-xl: 22px;
+
+  --hemi-bg: radial-gradient(
+      circle at 0% 0%,
+      rgba(255, 106, 0, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(37, 153, 238, 0.22),
+      transparent 55%
+    ),
+    #050608;
+  --hemi-border-subtle: rgba(255, 255, 255, 0.06);
+  --hemi-card-bg: rgba(6, 10, 16, 0.9);
+  --hemi-card-bg-soft: rgba(16, 30, 38, 0.96);
+}
+
+/* Base body styling to match hemi vibe a bit more */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  color: #f9fafb;
+  background: #050608;
+}
+
+/* Layout */
+.hemi-page {
+  min-height: 100vh;
+  background: var(--hemi-bg);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 32px 16px;
+}
+
+.hemi-page-inner {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Top nav */
+.hemi-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.hemi-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hemi-logo-orb {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: conic-gradient(
+    from 200deg,
+    var(--hemi-orange),
+    var(--hemi-cyan),
+    var(--hemi-orange)
+  );
+  box-shadow: 0 0 20px rgba(255, 106, 0, 0.5);
+}
+
+.hemi-wordmark {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.hemi-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Hero layout */
+.hemi-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+@media (max-width: 860px) {
+  .hemi-page {
+    padding: 20px 12px 32px;
+  }
+
+  .hemi-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Hero copy */
+.hemi-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hemi-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.68rem;
+  color: rgba(229, 231, 235, 0.8);
+}
+
+.hemi-hero-title {
+  font-size: clamp(2.25rem, 3vw, 2.9rem);
+  line-height: 1.05;
+  font-weight: 650;
+}
+
+.hemi-hero-highlight {
+  background: linear-gradient(120deg, var(--hemi-orange), var(--hemi-cyan));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hemi-hero-body {
+  max-width: 34rem;
+  font-size: 0.95rem;
+  color: rgba(209, 213, 219, 0.9);
+}
+
+.hemi-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: rgba(229, 231, 235, 0.9);
+}
+
+.hemi-bullets li::before {
+  content: '•';
+  margin-right: 6px;
+  color: var(--hemi-cyan);
+}
+
+/* Card */
+.hemi-card {
+  border-radius: var(--hemi-radius-xl);
+  border: 1px solid var(--hemi-border-subtle);
+  background: radial-gradient(
+      circle at 0% 0%,
+      rgba(255, 106, 0, 0.12),
+      transparent 55%
+    ),
+    var(--hemi-card-bg-soft);
+  box-shadow:
+    0 22px 40px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(148, 163, 184, 0.08);
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  backdrop-filter: blur(18px);
+}
+
+.hemi-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.hemi-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.hemi-card-subtitle {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: rgba(209, 213, 219, 0.8);
+}
+
+.hemi-card-body {
+  margin-top: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+/* Inputs / labels */
+.hemi-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(156, 163, 175, 0.95);
+}
+
+.hemi-input {
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e5e7eb;
+  padding: 9px 11px;
+  font-size: 0.86rem;
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.hemi-input::placeholder {
+  color: rgba(148, 163, 184, 0.7);
+}
+
+.hemi-input:focus {
+  border-color: var(--hemi-cyan);
+  box-shadow: 0 0 0 1px rgba(37, 153, 238, 0.6);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+/* Button */
+.hemi-button-primary {
+  margin-top: 8px;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 10px 16px;
+  width: 100%;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0b1015;
+  background: linear-gradient(135deg, var(--hemi-orange), var(--hemi-cyan));
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.hemi-button-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.hemi-button-primary:active {
+  transform: translateY(0);
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.15);
+}
+
+.hemi-button-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Chips, small text */
+.hemi-chip {
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  padding: 4px 10px;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(203, 213, 225, 0.96);
+}
+
+.hemi-chip-beta {
+  border-color: rgba(255, 255, 255, 0.44);
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.hemi-footnote {
+  margin-top: 4px;
+  font-size: 0.7rem;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+/* Asset Toggle Container */
+.hemi-asset-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Base pill */
+.hemi-asset-pill {
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.15s ease;
+}
+
+/* Text inside pills */
+.hemi-asset-pill-main {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.hemi-asset-pill-sub {
+  font-size: 0.72rem;
+  color: rgba(203, 213, 225, 0.85);
+}
+
+/* Hover (all pills) */
+.hemi-asset-pill:hover {
+  transform: translateY(-2px);
+}
+
+/* UNSELECTED — Blue theming */
+.hemi-asset-pill:not(.hemi-asset-pill-active) {
+  border-color: rgba(37, 153, 238, 0.45); /* cyan */
+  background: radial-gradient(
+      circle at 30% 20%,
+      rgba(37, 153, 238, 0.18),
+      transparent 70%
+    ),
+    rgba(15, 23, 42, 0.82);
+  color: rgba(222, 235, 255, 0.9);
+}
+
+.hemi-asset-pill:not(.hemi-asset-pill-active):hover {
+  border-color: rgba(37, 153, 238, 0.8);
+  box-shadow: 0 0 10px rgba(37, 153, 238, 0.55);
+}
+
+/* SELECTED — Orange theming */
+.hemi-asset-pill-active {
+  background: radial-gradient(
+      circle at 15% 15%,
+      rgba(255, 106, 0, 0.28),
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 106, 0, 0.35),
+      rgba(255, 106, 0, 0.18)
+    );
+  border-color: var(--hemi-orange);
+  box-shadow:
+    0 0 14px rgba(255, 106, 0, 0.55),
+    0 0 0 1px rgba(255, 106, 0, 0.6);
+  transform: translateY(-2px);
+  color: #fff;
+}
+
+.hemi-asset-pill-active .hemi-asset-pill-sub {
+  color: rgba(255, 230, 210, 0.9);
+}
