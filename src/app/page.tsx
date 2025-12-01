@@ -69,10 +69,6 @@ export default function OnrampPage() {
       <div className="hemi-page-inner">
         {/* Top bar */}
         <header className="hemi-nav">
-          <div className="hemi-nav-left">
-            <div className="hemi-logo-orb" />
-            <span className="hemi-wordmark">Hemi</span>
-          </div>
           <div className="hemi-nav-right">
             <span className="hemi-chip hemi-chip-beta">Fiat Onramp · PoC</span>
           </div>
@@ -81,7 +77,6 @@ export default function OnrampPage() {
         {/* Main content */}
         <section className="hemi-hero">
           <div className="hemi-hero-copy">
-            <p className="hemi-eyebrow">Powered by Bitcoin & Ethereum</p>
             <h1 className="hemi-hero-title">
               Tunnel to Hemi
               <br />
@@ -108,7 +103,6 @@ export default function OnrampPage() {
                   Enter your Hemi address, choose an asset (ETH, USDC, or USDT), and set a starting amount.
                 </p>
               </div>
-              <span className="hemi-chip">Wert widget</span>
             </header>
 
             <div className="hemi-card-body">
