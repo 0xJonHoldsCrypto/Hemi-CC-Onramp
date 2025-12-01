@@ -7,7 +7,7 @@ import WertWidget from '@wert-io/widget-initializer';
 const WERT_ENV = process.env.NEXT_PUBLIC_WERT_ENV ?? 'sandbox';
 const PARTNER_ID = process.env.NEXT_PUBLIC_WERT_PARTNER_ID!;
 
-const WERT_ORIGIN =
+const WERT_ORIGIN = "https://widget.wert.io"
   WERT_ENV === 'production'
     ? 'https://widget.wert.io'
     : 'https://sandbox.wert.io';
@@ -15,7 +15,7 @@ const WERT_ORIGIN =
 export default function OnrampPage() {
   const [walletAddress, setWalletAddress] = useState('');
   const [amount, setAmount] = useState('100');
-  const [asset, setAsset] = useState<'ETH' | 'USDC'>('ETH'); // 👈 new
+  const [asset, setAsset] = useState<'ETH' | 'USDC' | 'USDT'>('ETH');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleBuyWithCard = async () => {
@@ -95,7 +95,7 @@ export default function OnrampPage() {
 
             <ul className="hemi-bullets">
               <li>Pay with debit or credit card</li>
-              <li>Choose ETH or USDC on Hemi</li>
+              <li>Choose ETH, USDC, or USDT on Hemi</li>
               <li>No need to leave this app</li>
             </ul>
           </div>
@@ -105,7 +105,7 @@ export default function OnrampPage() {
               <div>
                 <h2 className="hemi-card-title">Start a fiat tunnel</h2>
                 <p className="hemi-card-subtitle">
-                  Enter your Hemi address, choose an asset, and set a starting amount.
+                  Enter your Hemi address, choose an asset (ETH, USDC, or USDT), and set a starting amount.
                 </p>
               </div>
               <span className="hemi-chip">Wert widget</span>
@@ -150,6 +150,17 @@ export default function OnrampPage() {
                   }
                 >
                   <span className="hemi-asset-pill-main">USDC</span>
+                  <span className="hemi-asset-pill-sub">Dollar stablecoin</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAsset('USDT')}
+                  className={
+                    'hemi-asset-pill' +
+                    (asset === 'USDT' ? ' hemi-asset-pill-active' : '')
+                  }
+                >
+                  <span className="hemi-asset-pill-main">USDT</span>
                   <span className="hemi-asset-pill-sub">Dollar stablecoin</span>
                 </button>
               </div>
